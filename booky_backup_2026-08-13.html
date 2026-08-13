@@ -3,6 +3,225 @@
     It will be read and overwritten.
     Do Not Edit! -->
 <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
+<META NAME="viewport" CONTENT="width=device-width, initial-scale=1">
+<META NAME="color-scheme" CONTENT="dark">
+<STYLE>
+     :root {
+          color-scheme: dark;
+          --canvas: #0d0f0e;
+          --surface: #151816;
+          --surface-raised: #1b1f1c;
+          --surface-hover: #242925;
+          --border: #2b312d;
+          --border-strong: #3a423c;
+          --text: #eef2ef;
+          --text-soft: #c6cec8;
+          --muted: #98a29b;
+          --accent: #69d6ad;
+          --accent-strong: #8ce4c3;
+          --accent-soft: rgba(105, 214, 173, 0.12);
+          --warm: #e8b66d;
+     }
+
+     *,
+     *::before,
+     *::after {
+          box-sizing: border-box;
+     }
+
+     html {
+          min-width: 320px;
+          background: var(--canvas);
+     }
+
+     body {
+          max-width: 1480px;
+          min-height: 100vh;
+          margin: 0 auto;
+          padding: 52px 32px 72px;
+          background-color: var(--canvas);
+          background-image:
+               linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+               linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+          background-size: 40px 40px;
+          color: var(--text-soft);
+          font-family: "Aptos", "Segoe UI Variable", "Segoe UI", "Helvetica Neue", sans-serif;
+          font-size: 15px;
+          line-height: 1.55;
+          letter-spacing: 0;
+     }
+
+     body > h1 {
+          margin: 0 0 42px;
+          padding: 2px 0 20px 18px;
+          border-bottom: 1px solid var(--border-strong);
+          border-left: 4px solid var(--accent);
+          color: var(--text);
+          font-size: 32px;
+          font-weight: 700;
+          line-height: 1.15;
+          letter-spacing: 0;
+     }
+
+     body > dl {
+          margin: 0;
+          padding: 0;
+     }
+
+     body > dl > dt {
+          margin: 38px 0 14px;
+     }
+
+     body > dl > dt:first-child {
+          margin-top: 0;
+     }
+
+     body > dl > dt > h3 {
+          margin: 0;
+          padding-left: 14px;
+          border-left: 3px solid var(--accent);
+          color: var(--text);
+          font-size: 21px;
+          font-weight: 650;
+          line-height: 1.3;
+          letter-spacing: 0;
+     }
+
+     body > dl > dt > dl {
+          margin: 0 0 34px;
+          padding: 0;
+          overflow: hidden;
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          background: var(--surface);
+          box-shadow: 0 18px 48px rgba(0, 0, 0, 0.18);
+     }
+
+     body > dl > dt > p,
+     body > dl > dt > dl > dt > p {
+          display: none;
+     }
+
+     body > dl > dt > dl > dt {
+          display: grid;
+          grid-template-columns: minmax(190px, 250px) minmax(0, 1fr);
+          margin: 0;
+          border-bottom: 1px solid var(--border);
+          background: var(--surface);
+     }
+
+     body > dl > dt > dl > dt:last-of-type {
+          border-bottom: 0;
+     }
+
+     body > dl > dt > dl > dt > h3 {
+          position: sticky;
+          top: 18px;
+          margin: 0;
+          padding: 20px;
+          color: var(--warm);
+          font-size: 13px;
+          font-weight: 700;
+          line-height: 1.45;
+          letter-spacing: 0;
+          text-transform: uppercase;
+     }
+
+     body > dl > dt > dl > dt > dl {
+          min-width: 0;
+          margin: 0;
+          padding: 10px 12px;
+          border-left: 1px solid var(--border);
+          background: var(--surface-raised);
+     }
+
+     body > dl > dt > dl > dt > dl > dt {
+          margin: 0;
+     }
+
+     a {
+          display: block;
+          position: relative;
+          margin: 0;
+          padding: 9px 12px;
+          border-radius: 6px;
+          color: var(--text-soft);
+          font-family: inherit;
+          font-weight: 500;
+          line-height: 1.45;
+          letter-spacing: 0;
+          overflow-wrap: anywhere;
+          text-decoration: none;
+          transition: background-color 160ms ease, color 160ms ease;
+     }
+
+     a:visited {
+          color: var(--muted);
+     }
+
+     a:hover {
+          background: var(--accent-soft);
+          color: var(--accent-strong);
+     }
+
+     a:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: -2px;
+          background: var(--accent-soft);
+          color: var(--text);
+     }
+
+     dd {
+          margin: -3px 12px 8px;
+          padding: 0 0 0 12px;
+          border-left: 2px solid var(--border-strong);
+          color: var(--muted);
+          font-size: 12px;
+          line-height: 1.55;
+          overflow-wrap: anywhere;
+     }
+
+     ::selection {
+          background: var(--accent);
+          color: #09110d;
+     }
+
+     @media (max-width: 760px) {
+          body {
+               padding: 32px 16px 52px;
+          }
+
+          body > h1 {
+               margin-bottom: 32px;
+               font-size: 26px;
+          }
+
+          body > dl > dt > h3 {
+               font-size: 19px;
+          }
+
+          body > dl > dt > dl > dt {
+               grid-template-columns: minmax(0, 1fr);
+          }
+
+          body > dl > dt > dl > dt > h3 {
+               position: static;
+               padding: 17px 16px 8px;
+               background: var(--surface-raised);
+          }
+
+          body > dl > dt > dl > dt > dl {
+               padding: 6px 8px 12px;
+               border-left: 0;
+          }
+     }
+
+     @media (prefers-reduced-motion: reduce) {
+          a {
+               transition: none;
+          }
+     }
+</STYLE>
 <TITLE>booky.io Bookmarks</TITLE>
 <H1>booky.io Bookmarks</H1>
 <DL>
